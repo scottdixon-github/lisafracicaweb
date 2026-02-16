@@ -1,0 +1,160 @@
+.header {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background-color: var(--color-background);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-slate-blue);
+    letter-spacing: 0.5px;
+    z-index: 1002;
+    /* Ensure logo stays above overlay */
+    position: relative;
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.navLink {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    position: relative;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--color-terracotta);
+    transition: width 0.3s ease;
+}
+
+.navLink:hover::after {
+    width: 100%;
+}
+
+.ctaButton {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+/* Mobile Navigation */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1100;
+}
+
+.line {
+    width: 30px;
+    height: 3px;
+    background: var(--color-slate-blue);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    position: relative;
+    transform-origin: 1px;
+}
+
+/* Overlay for when menu is open */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    /* Below header z-index (1000) but above content? No wait. */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+/* Actually, header is sticky at 1000. Nav needs to be higher. Overlay needs to be below Nav but cover everything else. */
+
+.overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        /* Hidden off-screen */
+        height: 100vh;
+        width: 70%;
+        max-width: 300px;
+        background: var(--color-background);
+        flex-direction: column;
+        align-items: flex-start;
+        /* Left align items in menu */
+        justify-content: center;
+        /* Center vertically */
+        padding: 80px 40px;
+        box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+        transition: right 0.3s ease-in-out;
+        z-index: 1050;
+        /* Above everything */
+    }
+
+    .nav.open {
+        right: 0;
+    }
+
+    /* Adjust links for mobile */
+    .navLink {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    .ctaButton {
+        margin-top: 20px;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Animate Hamburger to X */
+    .hamburger.open .line:nth-child(1) {
+        transform: rotate(45deg);
+    }
+
+    .hamburger.open .line:nth-child(2) {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    .hamburger.open .line:nth-child(3) {
+        transform: rotate(-45deg);
+    }
+}

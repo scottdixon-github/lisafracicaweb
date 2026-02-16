@@ -1,0 +1,39 @@
+.splitSection {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+}
+
+.imageContainer {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.imageStyle {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+}
+
+.textContainer {
+    flex: 1;
+}
+
+.credentialText {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-terracotta);
+    margin-bottom: 15px;
+}
+
+@media (min-width: 768px) {
+    .splitSection {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
